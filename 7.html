@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+<style>
+body { font-family: Arial; text-align: center; }
+.done { text-decoration: line-through; }
+</style>
+</head>
+<body>
+
+<h2>To-Do List</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function show() {
+  document.getElementById("list").innerHTML =
+    tasks.map((t, i) =>
+      `<li>
+        <span class="${t.done ? 'done' : ''}"
+          onclick="complete(${i})">${t.name}</span>
+        <button onclick="del(${i})">Delete</button>
+      </li>`
+    ).join("");
+
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function add() {
+  let name = document.getElementById("task").value;
+  if (name == "") return;
+
+  tasks.push({name: name, done: false});
+  document.getElementById("task").value = "";
+  show();
+}
+ 
+function complete(i) {
+  tasks[i].done = !tasks[i].done;
+  show();
+}
+
+function del(i) {
+  tasks.splice(i, 1);
+  show();
+}
+
+show();
+</script>
+
+</body>
+</html>

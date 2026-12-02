@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>CRUD Application</h2>
+
+<form method="POST">
+    <input name="name" placeholder="Enter name" required>
+    <button>Add</button>
+</form>
+
+<h3>Records</h3>
+
+{% for row in data %}
+    <p>
+        {{ row[0] }} - {{ row[1] }}
+
+        <form action="/update/{{ row[0] }}" method="POST">
+            <input name="name" placeholder="New name" required>
+            <button>Update</button>
+        </form>
+
+        <a href="/delete/{{ row[0] }}">Delete</a>
+    </p>
+{% endfor %}
+
+</body>
+</html>

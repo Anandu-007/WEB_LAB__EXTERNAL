@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{text-align: center;}
+#products{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+</style>
+<body>
+    <h1>
+        product catalogue
+    </h1>
+    <input type="text" id="search" oninput="show()">
+    <select id="category" onchange="show()">
+        <option value="All">all</option>
+        <option value="Electronics">laptop</option>
+
+        <option value="Electronics">clothing</option>
+        <option value="Clothing">clothing</option>
+
+
+    </select>
+    <div id="products"></div>
+    <script>
+        let data=[
+             {name:"Phone", price:15000, category:"Electronics"},
+  {name:"Laptop", price:50000, category:"Electronics"},
+  {name:"Shirt", price:800, category:"Clothing"}
+        ];
+
+        function show(){
+            let s = document.getElementById("search").value.toLowerCase();
+            let c = document.getElementById("category").value;
+
+            let result = data.filter(p=>
+                p.name.toLowerCase().includes(s) && (c == "All" || p.category == c)
+            );
+
+            document.getElementById("products").innerHTML=
+            result.map(p=>
+                `<div class="box">
+                   <h3>${p.name}</h3>
+                   <h3>${p.price}</h3>
+                   <h3>${p.category}</h3>
+                    </div>`
+                    
+            ).join("");
+        }
+        show();
+    </script>
+</body>
+</html>

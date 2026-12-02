@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{text-align: center;}
+    input{margin: 8px; padding: 8px;}
+</style>
+<body>
+    <h1>
+        Registration form
+    </h1>
+    <form onsubmit="return validate()">
+        <input type="text" placeholder="name" id="name"><br>
+        <input type="text" placeholder="email" id="email"><br>
+        <input type="password" placeholder="password" id="password"><br>
+        <button type="submit">Register</button>
+        
+    </form>
+    <p id="msg"></p>
+<h1>
+        login form
+    </h1>
+    <form onsubmit="return validate()">
+        <input type="text" placeholder="name" id="name"><br>
+       
+        <input type="password" placeholder="password" id="password"><br>
+        <button type="submit">Register</button>
+        
+    </form>
+    <p id="msg2"></p>
+    <script>
+        function validate(){
+            let name=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+
+            let password=document.getElementById("password").value;
+            let msg=document.getElementById("msg")
+            let msg2=document.getElementById("msg2")
+
+            if(name=="" || email == "" || password == ""){
+                msg.innerHTML="All fields required";
+                msg2.innerHTML="All fields required";
+                return false;
+            }
+
+            if(!email.includes("@") || !email.includes(".")){
+                msg.innerHTML="email not correct";
+                return false;
+            }
+
+            if(password.length<8 || !/[0-9]/.test(password)){
+                msg.innerHTML="password not correct";
+                msg2.innerHTML="password not correct";
+                return false;
+
+            }
+
+
+
+        }
+    </script>
+</body>
+</html>

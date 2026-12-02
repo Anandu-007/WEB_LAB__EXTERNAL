@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration</title>
+<style>
+body { font-family: Arial; text-align: center; }
+input { margin: 8px; padding: 8px; }
+</style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validate()">
+
+  <input id="name" placeholder="Name">
+  <br>
+
+  <input id="email" placeholder="Email">
+  <br>
+
+  <input id="password" type="password"
+         placeholder="Password">
+  <br>
+
+  <button type="submit">Register</button>
+
+</form>
+
+
+
+<p id="msg"></p>
+
+
+
+<script>
+function validate() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  let msg = document.getElementById("msg");
+
+  if (name == "" || email == "" || password == "") {
+    msg.innerHTML = "All fields are required";
+    return false;
+  }
+
+  if (!email.includes("@") || !email.includes(".")) {
+    msg.innerHTML = "Enter a valid email";
+    return false;
+  }
+
+  if (password.length < 8 || !/[0-9]/.test(password)) {
+    msg.innerHTML = "Password must have 8 characters and a number";
+    return false;
+  }
+
+  msg.innerHTML = "Registration successful";
+  return false;
+}
+</script>
+
+</body>
+</html>
