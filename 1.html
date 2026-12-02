@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Company Homepage</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial; }
+
+header {
+    background: #222;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: #eee;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 500px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: #ddd;
+    padding: 25px;
+    text-align: center;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    header { flex-direction: column; }
+    .services { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>ABC Company</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="https://placehold.co/500x200" alt="Company banner">
+    <h1>Welcome to ABC Company</h1>
+    <p>We provide the best business solutions.</p>
+</section>
+
+<h2 style="text-align:center">Our Services</h2>
+<section class="services" id="services">
+    <div class="card">Web Development</div>
+    <div class="card">Design</div>
+    <div class="card">Marketing</div>
+</section>
+
+<footer id="contact">
+    <p>Contact: abc@gmail.com | 9876543210</p>
+</footer>
+
+</body>
+</html>

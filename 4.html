@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Portfolio</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.profile {
+    text-align: center;
+    padding: 25px;
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+}
+
+a {
+    margin: 5px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .projects { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>My Portfolio</h1>
+    <p>Web Developer</p>
+</header>
+
+<section class="profile">
+    <img src="https://placehold.co/120" alt="Profile">
+    <h2>About Me</h2>
+    <p>I am a student interested in web development.</p>
+    <p>I create websites using HTML, CSS and JavaScript.</p>
+</section>
+
+<h2 style="text-align:center">My Projects</h2>
+
+<section class="projects">
+
+    <div class="card">
+        <img src="https://placehold.co/300x150" alt="Project 1">
+        <h3>Portfolio Website</h3>
+        <p>A personal website to showcase my skills.</p>
+        <a href="#">Demo</a>
+        <a href="#">GitHub</a>
+    </div>
+
+    <div class="card">
+        <img src="https://placehold.co/300x150" alt="Project 2">
+        <h3>Weather App</h3>
+        <p>A website that displays weather information.</p>
+        <a href="#">Demo</a>
+        <a href="#">GitHub</a>
+    </div>
+
+</section>
+
+<footer>
+    <h3>Contact Me</h3>
+    <p>Email: <a href="mailto:abc@gmail.com">abc@gmail.com</a></p>
+    <a href="https://github.com/">GitHub</a>
+    <a href="https://linkedin.com/">LinkedIn</a>
+</footer>
+
+</body>
+</html>

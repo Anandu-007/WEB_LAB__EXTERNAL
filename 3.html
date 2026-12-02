@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Landing Page</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+}
+
+header {
+    background: #222;
+    color: white;
+    padding: 15px;
+}
+
+.intro {
+    padding: 40px;
+    background: #eee;
+}
+
+img {
+    width: 200px;
+    max-width: 100%;
+}
+
+button {
+    background: blue;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px;
+}
+
+.card {
+    background: #ddd;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .features { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>SmartWatch</h2>
+</header>
+
+<section class="intro">
+    <img src="https://placehold.co/200x200" alt="SmartWatch">
+    <h1>Introducing SmartWatch</h1>
+    <p>Track your fitness and stay connected.</p>
+    <button>Buy Now</button>
+</section>
+
+<h2>Features</h2>
+<section class="features">
+    <div class="card">Fitness Tracking</div>
+    <div class="card">Heart Rate Monitor</div>
+    <div class="card">Long Battery Life</div>
+</section>
+
+</body>
+</html>
